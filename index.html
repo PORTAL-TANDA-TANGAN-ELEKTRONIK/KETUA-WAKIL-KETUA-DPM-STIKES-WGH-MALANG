@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal TTD Elektronik — DPM STIKES Widyagama Husada Malang</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root {
+  --navy:    #0B1930;
+  --navy2:   #152847;
+  --gold:    #C8973A;
+  --gold-lt: #E8B86D;
+  --gold-dk: #9A6E20;
+  --cream:   #F9F6F0;
+  --cream2:  #F2EDE4;
+  --red:     #C0392B;
+  --green:   #1A6B3A;
+  --green-lt:#E8F5EE;
+  --border:  #D9CEB8;
+  --text:    #1A1A2E;
+  --muted:   #7A7060;
+  --white:   #FFFFFF;
+  --shadow:  0 8px 40px rgba(11,25,48,.12);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  box-shadow: 0 2px 30px rgba(0,0,0,.4);
+}
+.header-top {
+  background: var(--gold);
+  height: 4px;
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo-emblem {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 16px rgba(200,151,58,.3);
+  flex-shrink: 0;
+}
+.logo-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--white);
+  letter-spacing: .3px;
+  line-height: 1.2;
+}
+.logo-text p {
+  font-size: .72rem;
+  color: rgba(255,255,255,.55);
+  margin-top: 2px;
+}
+nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+nav button {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.8);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .8rem;
+  font-weight: 500;
+  transition: all .2s;
+}
+nav button:hover { background: rgba(255,255,255,.16); color: var(--white); }
+nav button.active { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 700; }
+nav button.btn-admin { background: rgba(200,151,58,.2); border-color: var(--gold); color: var(--gold-lt); }
+nav button.btn-admin.active { background: var(--gold); color: var(--navy); }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 60%, #1a3060 100%);
+  padding: 70px 40px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(200,151,58,.08)'/%3E%3C/svg%3E");
+  background-size: 40px 40px;
+}
+.hero::after {
+  content: '⚖';
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18rem;
+  opacity: .03;
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(200,151,58,.15);
+  border: 1px solid rgba(200,151,58,.35);
+  color: var(--gold-lt);
+  padding: 5px 16px;
+  border-radius: 100px;
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.hero h2 span { color: var(--gold); }
+.hero p {
+  font-size: .96rem;
+  color: rgba(255,255,255,.6);
+  max-width: 600px;
+  line-height: 1.75;
+  margin-bottom: 36px;
+}
+.hero-stats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hstat {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  padding: 16px 24px;
+  border-radius: 12px;
+  min-width: 130px;
+}
+.hstat .n {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.7rem;
+  color: var(--gold);
+  font-weight: 600;
+  display: block;
+}
+.hstat .l { font-size: .72rem; color: rgba(255,255,255,.45); margin-top: 2px; }
+
+/* ── MAIN ── */
+main { max-width: 1280px; margin: 0 auto; padding: 44px 40px; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── SECTION TITLE ── */
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.sec-sub { font-size: .88rem; color: var(--muted); margin-bottom: 32px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 36px;
+  box-shadow: var(--shadow);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.card-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 12px rgba(200,151,58,.25);
+}
+.card-header h3 { font-size: 1.1rem; font-weight: 800; }
+.card-header p { font-size: .82rem; color: var(--muted); }
+
+/* ── FORM ── */
+.field { margin-bottom: 20px; }
+.field label {
+  display: block;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+.field label .opt { font-weight: 400; color: var(--muted); text-transform: none; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .9rem;
+  color: var(--text);
+  background: var(--cream);
+  transition: all .2s;
+  outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--gold);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(200,151,58,.12);
+}
+.field textarea { resize: vertical; min-height: 90px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+/* ── UPLOAD BOX ── */
+.upload-box {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+  background: var(--cream2);
+}
+.upload-box:hover { border-color: var(--gold); background: #FBF6EE; }
+.upload-box input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upload-box .ico { font-size: 2.5rem; margin-bottom: 10px; }
+.upload-box .label { font-size: .88rem; font-weight: 600; color: var(--navy); }
+.upload-box .hint { font-size: .76rem; color: var(--muted); margin-top: 4px; }
+
+/* ── CANVAS PREVIEW ── */
+#pdf-preview-wrap {
+  background: #2a2a2a;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+#pdf-canvas-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+#pdf-canvas { width: 100%; display: block; border-radius: 6px; }
+#sig-overlay {
+  position: absolute;
+  border: 2px dashed rgba(200,151,58,.7);
+  background: rgba(200,151,58,.08);
+  cursor: move;
+  border-radius: 6px;
+  display: none;
+  user-select: none;
+}
+#sig-overlay .sig-inner {
+  padding: 10px 14px;
+  pointer-events: none;
+}
+.sig-drag-hint {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  font-size: .7rem;
+  color: var(--gold-lt);
+  white-space: nowrap;
+  background: rgba(0,0,0,.6);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ── SIGNATURE CANVAS ── */
+.sig-canvas-wrap {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: var(--white);
+}
+#sig-canvas {
+  width: 100%;
+  height: 180px;
+  cursor: crosshair;
+  display: block;
+  touch-action: none;
+}
+.sig-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--cream2);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.sig-toolbar select, .sig-toolbar input[type=color] {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: .78rem;
+  background: var(--white);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.sig-toolbar input[type=color] { width: 36px; height: 30px; padding: 2px; cursor: pointer; }
+.btn-sm {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  background: var(--white);
+  color: var(--text);
+  transition: all .2s;
+}
+.btn-sm:hover { border-color: var(--gold); color: var(--gold-dk); }
+.btn-sm.danger:hover { border-color: var(--red); color: var(--red); }
+
+/* ── BUTTONS ── */
+.btn {
+  padding: 13px 28px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .92rem;
+  font-weight: 700;
+  transition: all .2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { background: var(--gold-dk); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,151,58,.3); }
+.btn-navy { background: var(--navy); color: var(--white); }
+.btn-navy:hover { background: var(--navy2); }
+.btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold-dk); }
+.btn-red { background: var(--red); color: var(--white); }
+.btn-green { background: var(--green); color: var(--white); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+
+/* ── PAGE NAV ── */
+.page-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px;
+  color: rgba(255,255,255,.7);
+  font-size: .82rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+.page-nav button {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: var(--white);
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: .8rem;
+}
+.page-nav button:disabled { opacity: .3; cursor: not-allowed; }
+
+/* ── SIGN PLACEMENT TABS ── */
+.placement-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.ptab {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--muted);
+  transition: all .2s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.ptab.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+/* ── STATUS BADGE ── */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: .76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill-pending  { background: #FFF9C4; color: #B8860B; }
+.pill-signed   { background: #E8F5EE; color: var(--green); }
+.pill-rejected { background: #FFEBEE; color: var(--red); }
+
+/* ── QR VERIFICATION ── */
+.verify-box {
+  background: var(--green-lt);
+  border: 1.5px solid #A5D6B8;
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+}
+.verify-box h4 { color: var(--green); font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+.verify-box p { color: #2D7A4A; font-size: .84rem; }
+
+/* ── ADMIN TABLE ── */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+thead { background: var(--navy); color: var(--white); }
+th { padding: 13px 14px; text-align: left; font-weight: 600; font-size: .77rem; letter-spacing: .4px; white-space: nowrap; }
+td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--cream2); }
+.tbl-name { font-weight: 700; font-size: .86rem; }
+.tbl-sub { font-size: .75rem; color: var(--muted); }
+
+/* ── MODAL ── */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+.modal-bg.show { display: flex; }
+.modal-box {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--cream2);
+  border: none;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: .95rem;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  background: var(--navy);
+  color: var(--white);
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-size: .88rem;
+  font-weight: 600;
+  z-index: 9999;
+  display: none;
+  box-shadow: 0 8px 32px rgba(0,0,0,.25);
+  border-left: 4px solid var(--gold);
+  max-width: 320px;
+}
+.toast.show { display: flex; align-items: center; gap: 10px; animation: slideUp .3s ease; }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* ── SPINNER ── */
+.spin {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: rot .7s linear infinite;
+  vertical-align: middle;
+}
+@keyframes rot { to { transform: rotate(360deg); } }
+
+/* ── ALERT ── */
+.alert {
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: .85rem;
+  margin-bottom: 16px;
+}
+.alert-err { background: #FFEBEE; color: var(--red); border: 1px solid #FFCDD2; }
+.alert-ok  { background: var(--green-lt); color: var(--green); border: 1px solid #A5D6B8; }
+.hidden { display: none !important; }
+
+/* ── WATERMARK ── */
+.signed-watermark {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  background: rgba(26,107,58,.12);
+  border: 1.5px solid rgba(26,107,58,.3);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: .72rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--green);
+  pointer-events: none;
+}
+
+/* ── STEP INDICATOR ── */
+.steps { display: flex; gap: 0; margin-bottom: 36px; position: relative; }
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: var(--border);
+}
+.step { flex: 1; text-align: center; position: relative; }
+.step-circle {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--cream2);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  font-weight: 700;
+  font-size: .85rem;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+  transition: all .3s;
+}
+.step.active .step-circle { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.step.done .step-circle { background: var(--green); border-color: var(--green); color: var(--white); }
+.step-label { font-size: .74rem; color: var(--muted); font-weight: 600; }
+.step.active .step-label { color: var(--gold-dk); }
+.step.done .step-label { color: var(--green); }
+
+/* ── ADMIN LOGIN ── */
+.login-card {
+  max-width: 440px;
+  margin: 40px auto;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 44px;
+  box-shadow: var(--shadow);
+}
+.login-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+  color: var(--navy);
+}
+.login-card p { color: var(--muted); font-size: .86rem; margin-bottom: 28px; }
+
+/* ── VERIFY SEARCH ── */
+.verify-search {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* ── GRID LAYOUT ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,.4);
+  text-align: center;
+  padding: 24px;
+  font-size: .78rem;
+  margin-top: 60px;
+}
+footer strong { color: rgba(255,255,255,.8); }
+
+@media(max-width: 768px) {
+  .header-inner { padding: 12px 16px; }
+  main { padding: 28px 16px; }
+  .field-row, .field-row3, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .hero { padding: 40px 16px; }
+  .hero::after { display: none; }
+  .card { padding: 24px 20px; }
+  nav button { padding: 6px 10px; font-size: .76rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- FIREBASE SETUP BANNER -->
+<div id="firebase-setup-banner" style="display:none;background:#FFF3CD;border-bottom:2px solid #FFC107;padding:12px 24px;text-align:center;font-size:.85rem;color:#856404;z-index:950;position:relative;">
+  ⚙️ <strong>Mode Demo Lokal:</strong> Firebase belum dikonfigurasi. Data hanya tersimpan di browser ini.
+  <a href="#" onclick="document.getElementById('firebase-setup-modal').classList.add('show');return false;" style="color:#0B1930;font-weight:700;margin-left:8px;text-decoration:underline;">Cara Setup Firebase →</a>
+</div>
+
+<!-- FIREBASE SETUP GUIDE MODAL -->
+<div class="modal-bg" id="firebase-setup-modal">
+  <div class="modal-box" style="max-width:640px;">
+    <button class="modal-close" onclick="document.getElementById('firebase-setup-modal').classList.remove('show')">✕</button>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:6px;">🔥 Setup Firebase — Sinkron Semua Perangkat</h3>
+    <p style="color:var(--muted);font-size:.84rem;margin-bottom:20px;">Ikuti langkah berikut untuk mengaktifkan sinkron otomatis ke Android, iPhone, Mac, Laptop, dll.</p>
+    <div style="display:grid;gap:12px;">
+      <div style="background:var(--cream2);border-radius:10px;padding:16px;">
+        <div style="font-weight:800;color:var(--navy);margin-bottom:6px;">1. Buat Project Firebase (Gratis)</div>
+        <p style="font-size:.83rem;color:var(--muted);">Buka <a href="https://console.firebase.google.com" target="_blank" style="color:var(--gold-dk);font-weight:700;">console.firebase.google.com</a> → Buat project baru → Nama: <strong>portal-ttd-dpm</strong></p>
+      </div>
+      <div style="background:var(--cream2);border-radius:10px;padding:16px;">
+        <div style="font-weight:800;color:var(--navy);margin-bottom:6px;">2. Aktifkan Realtime Database</div>
+        <p style="font-size:.83rem;color:var(--muted);">Di Firebase Console → Build → Realtime Database → Create Database → Pilih region → Start in <strong>test mode</strong></p>
+      </div>
+      <div style="background:var(--cream2);border-radius:10px;padding:16px;">
+        <div style="font-weight:800;color:var(--navy);margin-bottom:6px;">3. Tambahkan Web App & Salin Config</div>
+        <p style="font-size:.83rem;color:var(--muted);">Project Settings → General → Add App → Web → Copy <code style="background:#eee;padding:2px 6px;border-radius:4px;">firebaseConfig</code></p>
+      </div>
+      <div style="background:var(--cream2);border-radius:10px;padding:16px;">
+        <div style="font-weight:800;color:var(--navy);margin-bottom:6px;">4. Tempel Config ke File HTML Ini</div>
+        <p style="font-size:.83rem;color:var(--muted);">Buka file HTML dengan text editor → cari <code style="background:#eee;padding:2px 6px;border-radius:4px;">firebaseConfig</code> → ganti dengan config milik Anda → Simpan → Upload ke hosting (GitHub Pages, Netlify, dll)</p>
+      </div>
+      <div style="background:#E8F5EE;border:1px solid #A5D6B8;border-radius:10px;padding:14px;">
+        <div style="font-weight:800;color:var(--green);margin-bottom:4px;">✅ Setelah Setup</div>
+        <p style="font-size:.83rem;color:#2D7A4A;">Semua dokumen akan tersinkron otomatis ke seluruh perangkat secara real-time. Bisa diakses dari Android, iPhone, Mac, Windows, dll dengan membuka URL yang sama.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top"></div>
+  <div class="header-inner">
+    <div class="logo-group">
+      <div class="logo-emblem">⚖️</div>
+      <div class="logo-text">
+        <h1>Portal TTD Elektronik</h1>
+        <p>Ketua & Wakil Ketua DPM — STIKES Widyagama Husada Malang</p>
+      </div>
+    </div>
+    <nav>
+      <button onclick="showView('sign')" id="nav-sign" class="active">✍️ Tanda Tangani</button>
+      <button onclick="showView('verify')" id="nav-verify">🔍 Verifikasi</button>
+      <button onclick="showView('admin')" id="nav-admin" class="btn-admin">🔐 Admin</button>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div id="sync-status" style="display:flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;font-size:.75rem;color:rgba(255,255,255,.6);">🔄 Menghubungkan...</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🔐 Tersertifikasi Digital · DPM STIKES WGH Malang</div>
+    <h2>Tanda Tangan Elektronik<br><span>Resmi & Terverifikasi</span></h2>
+    <p>Portal penandatanganan dokumen digital resmi Ketua & Wakil Ketua DPM STIKES Widyagama Husada Malang. Setiap dokumen dilindungi hash kriptografi SHA-256 dan dapat diverifikasi kapan saja.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="n" id="stat-total">0</span><span class="l">Dokumen Ditandatangani</span></div>
+      <div class="hstat"><span class="n" id="stat-pending">0</span><span class="l">Menunggu TTD</span></div>
+      <div class="hstat"><span class="n" id="stat-verified">0</span><span class="l">Verifikasi Berhasil</span></div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════
+     VIEW: TANDA TANGANI
+════════════════════════════════ -->
+<div class="view active" id="view-sign">
+  <h2 class="sec-title">Ajukan Penandatanganan Dokumen</h2>
+  <p class="sec-sub">Upload dokumen PDF, isi informasi, lalu kirim ke Ketua/Wakil Ketua DPM untuk ditandatangani.</p>
+
+  <!-- STEPS -->
+  <div class="steps">
+    <div class="step active" id="step1" onclick="stepClick(1)" style="cursor:pointer;">
+      <div class="step-circle">1</div>
+      <div class="step-label">Upload Dokumen</div>
+    </div>
+    <div class="step" id="step2" onclick="stepClick(2)" style="cursor:pointer;">
+      <div class="step-circle">2</div>
+      <div class="step-label">Isi Informasi</div>
+    </div>
+    <div class="step" id="step3">
+      <div class="step-circle">3</div>
+      <div class="step-label">Kirim & Tunggu TTD</div>
+    </div>
+  </div>
+
+  <!-- STEP 1: UPLOAD -->
+  <div id="panel-step1" class="card" style="max-width:760px;margin:0 auto;">
+    <div class="card-header">
+      <div class="card-icon">📄</div>
+      <div><h3>Upload Dokumen PDF</h3><p>Format PDF, maksimal 10MB</p></div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="upload-box" id="upload-box">
+        <input type="file" id="pdf-input" accept=".pdf" onchange="handlePDF(this)">
+        <div class="ico">📁</div>
+        <div class="label">Klik atau seret file PDF ke sini</div>
+        <div class="hint">Format: PDF · Maks 10MB</div>
+      </div>
+      <div id="file-info" class="hidden" style="margin-top:14px;padding:14px;background:var(--cream2);border-radius:10px;display:flex;align-items:center;gap:12px;">
+        <div style="font-size:1.8rem;">📄</div>
+        <div>
+          <div id="file-name" style="font-weight:700;font-size:.9rem;"></div>
+          <div id="file-size" style="font-size:.78rem;color:var(--muted);margin-top:2px;"></div>
+        </div>
+        <button class="btn-sm danger" onclick="clearPDF()" style="margin-left:auto;">✕ Hapus</button>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;text-align:right;">
+      <button class="btn btn-gold" id="btn-next1" onclick="goStep(2)" disabled>Lanjut Isi Info →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: INFO -->
+  <div id="panel-step2" class="card hidden" style="max-width:760px;margin:0 auto;">
+    <div class="card-header">
+      <div class="card-icon">📝</div>
+      <div><h3>Informasi Dokumen</h3><p>Lengkapi data dokumen dan pemohon</p></div>
+    </div>
+    <div style="margin-top:24px;">
+      <div class="field-row">
+        <div class="field">
+          <label>Nama Pemohon</label>
+          <input type="text" id="req-name" placeholder="Nama lengkap">
+        </div>
+        <div class="field">
+          <label>Program Studi</label>
+          <select id="req-prodi">
+            <option value="">-- Pilih Prodi --</option>
+            <option>S1 Kesehatan Lingkungan</option>
+            <option>S1 Kebidanan</option>
+            <option>S1 Keperawatan</option>
+            <option>S1 Administrasi Rumah Sakit</option>
+            <option>Profesi Ners</option>
+            <option>Profesi Bidan</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Jenis Dokumen</label>
+          <select id="req-type">
+            <option value="">-- Pilih Jenis --</option>
+            <option>Surat Keputusan</option>
+            <option>Surat Tugas</option>
+            <option>Surat Keterangan</option>
+            <option>Surat Rekomendasi</option>
+            <option>Berita Acara</option>
+            <option>Sertifikat</option>
+            <option>Surat Undangan</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Nomor Surat <span class="opt">(jika ada)</span></label>
+          <input type="text" id="req-nomor" placeholder="Contoh: 001/DPM/SK/2025">
+        </div>
+      </div>
+      <div class="field">
+        <label>Ditujukan kepada</label>
+        <select id="req-signer-target" onchange="updateSignerHint()">
+          <option value="">-- Pilih Penandatangan --</option>
+          <option value="ketua">✍️ Ketua DPM</option>
+          <option value="wakil">✍️ Wakil Ketua DPM</option>
+        </select>
+        <div id="signer-hint" style="margin-top:6px;font-size:.78rem;color:var(--muted);display:none;padding:8px 12px;background:rgba(200,151,58,.08);border-radius:8px;border:1px solid rgba(200,151,58,.2);"></div>
+      </div>
+      <div class="field">
+        <label>Perihal / Judul Dokumen</label>
+        <input type="text" id="req-perihal" placeholder="Contoh: Surat Keterangan Aktif Organisasi">
+      </div>
+      <div class="field">
+        <label>Keterangan Tambahan <span class="opt">(opsional)</span></label>
+        <textarea id="req-notes" placeholder="Informasi tambahan yang perlu diketahui..."></textarea>
+      </div>
+      <div class="field">
+        <label>Email / No. WA (untuk notifikasi)</label>
+        <input type="text" id="req-contact" placeholder="Email atau nomor WhatsApp">
+      </div>
+    </div>
+    <div id="step2-err" class="alert alert-err hidden"></div>
+    <div style="display:flex;gap:12px;margin-top:8px;">
+      <button class="btn btn-outline" onclick="goStep(1)">← Kembali</button>
+      <button class="btn btn-gold" onclick="goStep(3)">Kirim Permohonan →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: SUKSES -->
+  <div id="panel-step3" class="card hidden" style="max-width:760px;margin:0 auto;text-align:center;">
+    <div style="font-size:4rem;margin-bottom:16px;">✅</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:8px;color:var(--green);">Permohonan Terkirim!</h3>
+    <p style="color:var(--muted);margin-bottom:24px;">Dokumen kamu sudah diterima dan menunggu ditandatangani oleh <span id="success-signer-label" style="font-weight:700;color:var(--navy);">Ketua/Wakil Ketua DPM</span>.</p>
+    <div style="background:var(--cream2);border-radius:12px;padding:20px;margin-bottom:28px;display:inline-block;min-width:260px;">
+      <div style="font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;margin-bottom:6px;">Kode Verifikasi Dokumen</div>
+      <div id="doc-code" style="font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--navy);letter-spacing:2px;"></div>
+    </div>
+    <p style="font-size:.84rem;color:var(--muted);margin-bottom:28px;">Simpan kode ini untuk melacak dan memverifikasi dokumen setelah ditandatangani.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-gold" onclick="resetForm()">📄 Ajukan Dokumen Baru</button>
+      <button class="btn btn-outline" onclick="showView('verify')">🔍 Cek Status Dokumen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     VIEW: VERIFIKASI
+════════════════════════════════ -->
+<div class="view" id="view-verify">
+  <h2 class="sec-title">Verifikasi Dokumen</h2>
+  <p class="sec-sub">Masukkan kode verifikasi atau scan QR code untuk memverifikasi keaslian dokumen.</p>
+
+  <div class="verify-search">
+    <div class="card">
+      <div class="field">
+        <label>Kode Verifikasi Dokumen</label>
+        <input type="text" id="verify-input" placeholder="Contoh: DPM-2025-XXXX" style="font-family:'JetBrains Mono',monospace;letter-spacing:1px;font-size:1rem;" onkeydown="if(event.key==='Enter')verifyDoc()">
+      </div>
+      <button class="btn btn-gold" style="width:100%;" onclick="verifyDoc()">🔍 Verifikasi Keaslian Dokumen</button>
+    </div>
+
+    <div id="verify-result" style="margin-top:20px;display:none;"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     VIEW: ADMIN
+════════════════════════════════ -->
+<div class="view" id="view-admin">
+
+      <div id="admin-login-panel">
+    <div class="login-card">
+      <h3>🔐 Login Admin</h3>
+      <p>Khusus Ketua DPM, Wakil Ketua DPM, dan pengurus yang berwenang.</p>
+      <div id="login-err" class="alert alert-err hidden"></div>
+      <div class="field"><label>Username</label><input type="text" id="adm-user" placeholder="Username" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="field"><label>Password</label><input type="password" id="adm-pass" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn btn-gold" style="width:100%;" onclick="doLogin()">Masuk Panel Admin</button>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div id="admin-panel" class="hidden">
+    <!-- Top bar -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;flex-wrap:wrap;gap:14px;">
+      <div>
+        <h2 class="sec-title">Panel Admin TTD Elektronik</h2>
+        <p class="sec-sub" style="margin-bottom:0;">Kelola permohonan, tanda tangani dokumen, dan audit log — Login sebagai: <strong id="logged-role" style="color:var(--navy);"></strong></p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="downloadLog()">⬇️ Export Log</button>
+        <button class="btn btn-navy" onclick="openSigSetup()">✍️ Atur Tanda Tangan</button>
+        <button class="btn btn-outline" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid-3" style="margin-bottom:28px;">
+      <div class="card" style="padding:22px;">
+        <div style="font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Total Dokumen</div>
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--navy);" id="adm-total">0</div>
+      </div>
+      <div class="card" style="padding:22px;">
+        <div style="font-size:.78rem;font-weight:700;color:#B8860B;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">⏳ Menunggu TTD</div>
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;color:#B8860B;" id="adm-pending">0</div>
+      </div>
+      <div class="card" style="padding:22px;">
+        <div style="font-size:.78rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">✅ Sudah Ditandatangani</div>
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--green);" id="adm-signed">0</div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+        <h3 style="font-size:1rem;font-weight:800;">📋 Daftar Permohonan Dokumen</h3>
+        <input type="text" id="adm-search" placeholder="🔍 Cari..." style="padding:8px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.83rem;outline:none;width:220px;" oninput="renderAdmTable()">
+      </div>
+      <div class="tbl-wrap">
+        <table id="adm-table">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Pemohon / Prodi</th>
+              <th>Jenis Dokumen</th>
+              <th>Perihal</th>
+              <th>Penandatangan</th>
+              <th>Status</th>
+              <th>Tanggal</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="adm-tbody">
+            <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:32px;">Belum ada permohonan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <strong>Portal TTD Elektronik — Ketua & Wakil Ketua DPM STIKES Widyagama Husada Malang</strong><br>
+  Dokumen yang ditandatangani melalui portal ini dilindungi hukum sesuai UU ITE No. 11 Tahun 2008 dan perubahannya
+</footer>
+
+<!-- ══ MODAL: TANDA TANGAN DOKUMEN (ADMIN) ══ -->
+<div class="modal-bg" id="sign-modal">
+  <div class="modal-box" style="max-width:900px;width:95%;">
+    <button class="modal-close" onclick="closeSignModal()">✕</button>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:4px;">✍️ Tanda Tangani Dokumen</h3>
+    <p style="color:var(--muted);font-size:.84rem;margin-bottom:20px;" id="modal-doc-title"></p>
+
+    <div class="grid-2" style="gap:20px;align-items:start;">
+      <!-- PDF Preview -->
+      <div>
+        <div style="font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px;">Preview Dokumen</div>
+        <div id="pdf-preview-wrap">
+          <div class="page-nav">
+            <button onclick="changePage(-1)" id="btn-prev">◀ Prev</button>
+            <span id="page-info">— / —</span>
+            <button onclick="changePage(1)" id="btn-next">Next ▶</button>
+          </div>
+          <div id="pdf-canvas-container">
+            <canvas id="pdf-canvas"></canvas>
+            <div id="sig-overlay">
+              <div class="sig-drag-hint">Geser untuk memindahkan</div>
+              <div class="sig-inner" id="sig-preview-inner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature Pad -->
+      <div>
+        <div style="font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px;">Buat Tanda Tangan</div>
+
+        <div class="placement-tabs" style="margin-bottom:12px;">
+          <button class="ptab active" onclick="setSigMode('draw',this)">✏️ Gambar</button>
+          <button class="ptab" onclick="setSigMode('text',this)">Aa Teks</button>
+          <button class="ptab" onclick="setSigMode('upload',this)">📁 Upload</button>
+        </div>
+
+        <!-- DRAW -->
+        <div id="mode-draw">
+          <div class="sig-canvas-wrap">
+            <canvas id="sig-canvas"></canvas>
+            <div class="sig-toolbar">
+              <span style="font-size:.76rem;color:var(--muted);">Warna:</span>
+              <input type="color" id="sig-color" value="#0B1930" onchange="updateSigColor()">
+              <span style="font-size:.76rem;color:var(--muted);">Tebal:</span>
+              <select id="sig-width" onchange="updateSigWidth()">
+                <option value="2">Tipis</option>
+                <option value="3" selected>Normal</option>
+                <option value="5">Tebal</option>
+              </select>
+              <button class="btn-sm danger" onclick="clearSig()">🗑️ Hapus</button>
+              <button class="btn-sm" onclick="undoSig()">↩ Undo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEXT -->
+        <div id="mode-text" class="hidden">
+          <div class="field">
+            <label>Nama yang Ditampilkan</label>
+            <input type="text" id="sig-text-name" placeholder="Ketua DPM STIKES WGH Malang" oninput="updateTextSig()">
+          </div>
+          <div class="field">
+            <label>Jabatan</label>
+            <input type="text" id="sig-text-role" placeholder="Ketua DPM" oninput="updateTextSig()">
+          </div>
+          <div class="field">
+            <label>Font Style</label>
+            <select id="sig-font" onchange="updateTextSig()">
+              <option value="'Playfair Display', serif">Playfair (Formal)</option>
+              <option value="'Plus Jakarta Sans', sans-serif">Jakarta Sans (Modern)</option>
+              <option value="cursive">Cursive (Artistik)</option>
+            </select>
+          </div>
+          <canvas id="text-sig-canvas" style="width:100%;border:1px solid var(--border);border-radius:8px;background:white;" height="120"></canvas>
+        </div>
+
+        <!-- UPLOAD -->
+        <div id="mode-upload" class="hidden">
+          <div class="upload-box" style="padding:20px;">
+            <input type="file" accept="image/*" onchange="handleSigUpload(this)">
+            <div class="ico" style="font-size:1.8rem;">🖼️</div>
+            <div class="label" style="font-size:.84rem;">Upload gambar tanda tangan</div>
+            <div class="hint">PNG transparan direkomendasikan</div>
+          </div>
+          <canvas id="upload-sig-canvas" style="width:100%;border:1px solid var(--border);border-radius:8px;margin-top:10px;background:white;display:none;" height="120"></canvas>
+        </div>
+
+        <!-- Position & Info -->
+        <div style="margin-top:16px;padding:14px;background:var(--cream2);border-radius:10px;">
+          <div style="font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:10px;">📍 Informasi TTD</div>
+          <div class="field-row" style="gap:10px;">
+            <div class="field" style="margin:0;">
+              <label style="font-size:.72rem;">Nama Penandatangan</label>
+              <input type="text" id="signer-name" placeholder="Nama Ketua DPM" value="Ketua DPM STIKES WGH Malang" style="font-size:.83rem;padding:8px 10px;">
+            </div>
+            <div class="field" style="margin:0;">
+              <label style="font-size:.72rem;">Tanggal TTD</label>
+              <input type="date" id="signer-date" style="font-size:.83rem;padding:8px 10px;">
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;margin-bottom:0;">
+            <label style="font-size:.72rem;">Catatan Admin <span class="opt">(opsional)</span></label>
+            <input type="text" id="admin-note" placeholder="Keterangan tambahan..." style="font-size:.83rem;padding:8px 10px;">
+          </div>
+        </div>
+
+        <div style="margin-top:12px;padding:10px 14px;background:rgba(200,151,58,.08);border:1px solid rgba(200,151,58,.3);border-radius:8px;font-size:.76rem;color:var(--gold-dk);">
+          💡 Setelah TTD disimpan, dokumen akan mendapat QR Code verifikasi dan kode hash SHA-256.
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:16px;">
+          <button class="btn btn-outline" onclick="closeSignModal()" style="flex:1;">Batal</button>
+          <button class="btn btn-gold" onclick="applySignature()" style="flex:2;" id="apply-btn">✅ Tanda Tangani & Simpan</button>
+        </div>
+        <div style="margin-top:8px;text-align:center;">
+          <button class="btn btn-red" style="font-size:.8rem;padding:7px 18px;" onclick="rejectDoc()">❌ Tolak Dokumen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SETUP SIGNATURE -->
+<div class="modal-bg" id="sig-setup-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('sig-setup-modal').classList.remove('show')">✕</button>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:4px;">✍️ Atur Tanda Tangan Default</h3>
+    <p style="color:var(--muted);font-size:.84rem;margin-bottom:20px;">Simpan tanda tangan baku Ketua DPM agar tidak perlu menggambar ulang.</p>
+    <div class="sig-canvas-wrap">
+      <canvas id="setup-sig-canvas"></canvas>
+      <div class="sig-toolbar">
+        <input type="color" id="setup-color" value="#0B1930">
+        <select id="setup-width">
+          <option value="2">Tipis</option><option value="3" selected>Normal</option><option value="5">Tebal</option>
+        </select>
+        <button class="btn-sm danger" onclick="clearSetupSig()">🗑️ Hapus</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button class="btn btn-outline" onclick="document.getElementById('sig-setup-modal').classList.remove('show')" style="flex:1;">Batal</button>
+      <button class="btn btn-gold" onclick="saveDefaultSig()" style="flex:2;">💾 Simpan TTD Default</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: DETAIL DOKUMEN -->
+<div class="modal-bg" id="detail-modal">
+  <div class="modal-box" style="max-width:560px;">
+    <button class="modal-close" onclick="document.getElementById('detail-modal').classList.remove('show')">✕</button>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:20px;" id="dm-title"></h3>
+    <div id="dm-body"></div>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getDatabase, ref, set, get, push, onValue, update, remove, increment } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+
+// ══════════════════════════════════════════
+//  FIREBASE CONFIG — DPM STIKES WGH
+// ══════════════════════════════════════════
+const firebaseConfig = {
+  apiKey: "AIzaSyDemo-GantiDenganConfigFirebaseAnda",
+  authDomain: "portal-ttd-dpm.firebaseapp.com",
+  databaseURL: "https://portal-ttd-dpm-default-rtdb.firebaseio.com",
+  projectId: "portal-ttd-dpm",
+  storageBucket: "portal-ttd-dpm.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abcdef"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getDatabase(app);
+
+// ══════════════════════════════════════════
+//  CREDENTIALS
+// ══════════════════════════════════════════
+const ADMIN_USER  = 'KetuaDPM';
+const ADMIN_PASS  = 'KETUA DPM AKSI';
+const ADMIN_USER2 = 'WakilKetuaDPM';
+const ADMIN_PASS2 = 'WAKIL KETUA DPM AKSI';
+let currentAdminRole = '';
+
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+let docs = [];
+let verifyCount = 0;
+let currentStep = 1;
+let currentPDF = null;
+let currentPDFName = '';
+let currentPDFSize = 0;
+let pdfDoc = null;
+let currentPage = 1;
+let totalPages = 0;
+let currentDocId = null;
+let sigMode = 'draw';
+let sigHistory = [];
+let isDrawing = false;
+let lastX = 0, lastY = 0;
+let defaultSig = null;
+let firebaseUnsubscribe = null;
+
+// ══════════════════════════════════════════
+//  SYNC STATUS INDICATOR
+// ══════════════════════════════════════════
+function setSyncStatus(status) {
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  const map = {
+    online:  { icon:'🟢', text:'Tersinkron', color:'#1A6B3A' },
+    syncing: { icon:'🔄', text:'Menyinkron...', color:'#B8860B' },
+    offline: { icon:'🔴', text:'Offline', color:'#C0392B' },
+    error:   { icon:'⚠️', text:'Gagal Sync', color:'#C0392B' },
+  };
+  const s = map[status] || map.offline;
+  el.innerHTML = `<span style="color:${s.color};font-size:.75rem;font-weight:700;">${s.icon} ${s.text}</span>`;
+}
+
+// ══════════════════════════════════════════
+//  REALTIME LISTENER — auto update semua perangkat
+// ══════════════════════════════════════════
+function startRealtimeSync() {
+  setSyncStatus('syncing');
+  const docsRef = ref(db, 'docs');
+  firebaseUnsubscribe = onValue(docsRef, (snapshot) => {
+    setSyncStatus('online');
+    const data = snapshot.val();
+    if (data) {
+      docs = Object.entries(data).map(([id, val]) => ({ ...val, _fbKey: id }));
+      docs.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+    } else {
+      docs = [];
+    }
+    updateStats();
+    renderAdmTable();
+  }, (error) => {
+    console.error('Firebase error:', error);
+    setSyncStatus('error');
+    showToast('⚠️ Koneksi ke server gagal. Mode offline.');
+    // Fallback ke localStorage
+    try { docs = JSON.parse(localStorage.getItem('ttd-docs') || '[]'); } catch(e){ docs=[]; }
+    updateStats();
+    renderAdmTable();
+  });
+}
+
+function stopRealtimeSync() {
+  if (firebaseUnsubscribe) { firebaseUnsubscribe(); firebaseUnsubscribe = null; }
+}
+
+// ══════════════════════════════════════════
+//  DATA OPERATIONS (Firebase)
+// ══════════════════════════════════════════
+async function saveSingleDoc(rec) {
+  setSyncStatus('syncing');
+  try {
+    if (rec._fbKey) {
+      // Update existing
+      const { _fbKey, ...data } = rec;
+      await update(ref(db, 'docs/' + _fbKey), data);
+    } else {
+      // New document
+      const newRef = push(ref(db, 'docs'));
+      await set(newRef, rec);
+      rec._fbKey = newRef.key;
+    }
+    // Also backup locally
+    localStorage.setItem('ttd-docs-backup', JSON.stringify(docs));
+    setSyncStatus('online');
+  } catch(e) {
+    console.error('Save error:', e);
+    setSyncStatus('error');
+    showToast('⚠️ Gagal simpan ke server. Data tersimpan lokal sementara.');
+    // Fallback: simpan lokal
+    const localDocs = JSON.parse(localStorage.getItem('ttd-docs') || '[]');
+    localDocs.unshift(rec);
+    localStorage.setItem('ttd-docs', JSON.stringify(localDocs));
+    docs = localDocs;
+    updateStats();
+    renderAdmTable();
+  }
+}
+
+async function updateDoc(fbKey, data) {
+  setSyncStatus('syncing');
+  try {
+    await update(ref(db, 'docs/' + fbKey), data);
+    setSyncStatus('online');
+  } catch(e) {
+    console.error('Update error:', e);
+    setSyncStatus('error');
+    showToast('⚠️ Gagal update ke server.');
+  }
+}
+
+async function deleteDocFromDB(fbKey) {
+  setSyncStatus('syncing');
+  try {
+    await remove(ref(db, 'docs/' + fbKey));
+    setSyncStatus('online');
+  } catch(e) {
+    console.error('Delete error:', e);
+    setSyncStatus('error');
+    showToast('⚠️ Gagal hapus dari server.');
+  }
+}
+
+async function incrementVerify() {
+  try {
+    await update(ref(db, 'stats'), { verifyCount: increment(1) });
+    const snap = await get(ref(db, 'stats/verifyCount'));
+    verifyCount = snap.val() || 0;
+    updateStats();
+  } catch(e) {
+    verifyCount++;
+    localStorage.setItem('ttd-verify', verifyCount);
+    updateStats();
+  }
+}
+
+async function loadVerifyCount() {
+  try {
+    const snap = await get(ref(db, 'stats/verifyCount'));
+    verifyCount = snap.val() || 0;
+  } catch(e) {
+    try { verifyCount = parseInt(localStorage.getItem('ttd-verify') || '0'); } catch(e2){ verifyCount=0; }
+  }
+  updateStats();
+}
+
+// ══════════════════════════════════════════
+//  VIEWS
+// ══════════════════════════════════════════
+function showView(v) {
+  document.querySelectorAll('.view').forEach(e => e.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(e => e.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  const nb = document.getElementById('nav-' + v);
+  if (nb) nb.classList.add('active');
+  if (v === 'admin') checkAdminSession();
+  if (v === 'verify') document.getElementById('verify-result').style.display = 'none';
+}
+window.showView = showView;
+
+// ══════════════════════════════════════════
+//  STATS
+// ══════════════════════════════════════════
+function updateStats() {
+  const total   = docs.length;
+  const pending = docs.filter(d => d.status === 'pending').length;
+  const signed  = docs.filter(d => d.status === 'signed').length;
+  const setEl = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+  setEl('stat-total', signed);
+  setEl('stat-pending', pending);
+  setEl('stat-verified', verifyCount);
+  setEl('adm-total', total);
+  setEl('adm-pending', pending);
+  setEl('adm-signed', signed);
+}
+
+// ══════════════════════════════════════════
+//  STEP NAVIGATION
+// ══════════════════════════════════════════
+function setStep(n) {
+  currentStep = n;
+  [1,2,3].forEach(i => {
+    document.getElementById('step' + i).className = 'step' + (i < n ? ' done' : i === n ? ' active' : '');
+    const p = document.getElementById('panel-step' + i);
+    if (p) { if (i === n) p.classList.remove('hidden'); else p.classList.add('hidden'); }
+  });
+  if (n === 3) {
+    const s2 = document.getElementById('panel-step2');
+    const s3 = document.getElementById('panel-step3');
+    if (s2) s2.classList.add('hidden');
+    if (s3) s3.classList.remove('hidden');
+  }
+}
+window.setStep = setStep;
+
+function stepClick(n) {
+  if (n === 1) { if (currentStep >= 1) setStep(1); }
+  else if (n === 2) {
+    if (!currentPDF) { showToast('⚠️ Upload dokumen PDF terlebih dahulu'); return; }
+    setStep(2);
+  }
+}
+window.stepClick = stepClick;
+
+async function goStep(n) {
+  if (n === 2) {
+    if (!currentPDF) { showToast('⚠️ Upload dokumen PDF terlebih dahulu'); return; }
+    setStep(2); return;
+  }
+  if (n === 3) {
+    const name         = document.getElementById('req-name').value.trim();
+    const prodi        = document.getElementById('req-prodi').value;
+    const type         = document.getElementById('req-type').value;
+    const perihal      = document.getElementById('req-perihal').value.trim();
+    const contact      = document.getElementById('req-contact').value.trim();
+    const signerTarget = document.getElementById('req-signer-target').value;
+    const err = document.getElementById('step2-err');
+
+    if (!name)         { showErr(err, 'Nama pemohon wajib diisi.'); return; }
+    if (!prodi)        { showErr(err, 'Program studi wajib dipilih.'); return; }
+    if (!type)         { showErr(err, 'Jenis dokumen wajib dipilih.'); return; }
+    if (!perihal)      { showErr(err, 'Perihal/judul dokumen wajib diisi.'); return; }
+    if (!signerTarget) { showErr(err, 'Pilih penandatangan (Ketua atau Wakil Ketua DPM).'); return; }
+
+    const btnKirim = document.querySelector('#panel-step2 .btn-gold');
+    if (btnKirim) { btnKirim.disabled = true; btnKirim.innerHTML = '<span class="spin"></span> Mengirim ke Server...'; }
+    try {
+      await submitDoc(name, prodi, type, perihal, contact, signerTarget);
+    } catch(e) {
+      console.error(e);
+      showToast('⚠️ Gagal mengirim. Coba lagi.');
+    } finally {
+      if (btnKirim) { btnKirim.disabled = false; btnKirim.innerHTML = 'Kirim Permohonan →'; }
+    }
+    return;
+  }
+  setStep(n);
+}
+window.goStep = goStep;
+
+function showErr(el, msg) {
+  el.classList.remove('hidden');
+  el.textContent = '⚠️ ' + msg;
+  setTimeout(() => el.classList.add('hidden'), 4000);
+}
+
+// ══════════════════════════════════════════
+//  PDF UPLOAD
+// ══════════════════════════════════════════
+function handlePDF(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 10 * 1024 * 1024) { showToast('⚠️ File terlalu besar. Maks 10MB.'); return; }
+  if (!file.name.toLowerCase().endsWith('.pdf')) { showToast('⚠️ Hanya file PDF yang diizinkan.'); return; }
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    currentPDF     = e.target.result;
+    currentPDFName = file.name;
+    currentPDFSize = file.size;
+    document.getElementById('file-info').classList.remove('hidden');
+    document.getElementById('file-info').style.display = 'flex';
+    document.getElementById('file-name').textContent = file.name;
+    document.getElementById('file-size').textContent = (file.size / 1024).toFixed(1) + ' KB';
+    document.getElementById('upload-box').style.display = 'none';
+    document.getElementById('btn-next1').disabled = false;
+    showToast('✅ PDF berhasil dimuat!');
+  };
+  reader.readAsArrayBuffer(file);
+}
+window.handlePDF = handlePDF;
+
+function clearPDF() {
+  currentPDF = null; currentPDFName = ''; currentPDFSize = 0;
+  document.getElementById('file-info').style.display = 'none';
+  document.getElementById('upload-box').style.display = 'block';
+  document.getElementById('btn-next1').disabled = true;
+  document.getElementById('pdf-input').value = '';
+}
+window.clearPDF = clearPDF;
+
+// ══════════════════════════════════════════
+//  SUBMIT DOCUMENT
+// ══════════════════════════════════════════
+function generateCode() {
+  const y = new Date().getFullYear();
+  const r = Math.random().toString(36).substr(2, 5).toUpperCase();
+  return 'DPM-' + y + '-' + r;
+}
+
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+async function submitDoc(name, prodi, type, perihal, contact, signerTarget) {
+  const code  = generateCode();
+  const hash  = await sha256(code + name + perihal + Date.now());
+  const notes = document.getElementById('req-notes').value.trim();
+  const nomor = document.getElementById('req-nomor').value.trim();
+
+  // Safe base64 for large PDFs
+  const bytes = new Uint8Array(currentPDF);
+  let binary = '';
+  const chunkSize = 8192;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  const b64 = btoa(binary);
+
+  const rec = {
+    id: code,
+    hash: hash.substring(0,16).toUpperCase(),
+    fullHash: hash,
+    name, prodi, type, perihal, nomor, notes, contact,
+    signerTarget: signerTarget || 'ketua',
+    status: 'pending',
+    pdfData: b64,
+    pdfName: currentPDFName,
+    signedPdfData: null,
+    signerName: '', sigDate: '', adminNote: '',
+    qrData: '',
+    tanggal: new Date().toISOString(),
+    signedAt: null
+  };
+
+  await saveSingleDoc(rec);
+
+  document.getElementById('doc-code').textContent = code;
+  const lbl = document.getElementById('success-signer-label');
+  if (lbl) lbl.textContent = signerTarget === 'wakil' ? 'Wakil Ketua DPM' : 'Ketua DPM';
+  setStep(3);
+  showToast('📄 Permohonan berhasil dikirim! Kode: ' + code);
+}
+
+function resetForm() {
+  clearPDF();
+  ['req-name','req-perihal','req-nomor','req-notes','req-contact'].forEach(id => document.getElementById(id).value = '');
+  ['req-prodi','req-type','req-signer-target'].forEach(id => document.getElementById(id).value = '');
+  const hint = document.getElementById('signer-hint');
+  if(hint) hint.style.display = 'none';
+  setStep(1);
+}
+window.resetForm = resetForm;
+
+// ══════════════════════════════════════════
+//  ADMIN AUTH (session per device, credentials check server-independent)
+// ══════════════════════════════════════════
+function checkAdminSession() {
+  const role = sessionStorage.getItem('ttd-admin');
+  if (role) {
+    currentAdminRole = role;
+    document.getElementById('admin-login-panel').classList.add('hidden');
+    document.getElementById('admin-panel').classList.remove('hidden');
+    const roleLabel = document.getElementById('logged-role');
+    if(roleLabel) roleLabel.textContent = role === 'ketua' ? '✍️ Ketua DPM' : '✍️ Wakil Ketua DPM';
+    startRealtimeSync();
+    renderAdmTable();
+  } else {
+    document.getElementById('admin-login-panel').classList.remove('hidden');
+    document.getElementById('admin-panel').classList.add('hidden');
+    stopRealtimeSync();
+  }
+}
+
+function doLogin() {
+  const u = document.getElementById('adm-user').value.trim();
+  const p = document.getElementById('adm-pass').value;
+  const err = document.getElementById('login-err');
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    sessionStorage.setItem('ttd-admin','ketua');
+    currentAdminRole = 'ketua';
+    checkAdminSession();
+  } else if (u === ADMIN_USER2 && p === ADMIN_PASS2) {
+    sessionStorage.setItem('ttd-admin','wakil');
+    currentAdminRole = 'wakil';
+    checkAdminSession();
+  } else {
+    err.classList.remove('hidden');
+    err.textContent = '❌ Username atau password salah.';
+    setTimeout(() => err.classList.add('hidden'), 3500);
+  }
+}
+window.doLogin = doLogin;
+
+function doLogout() {
+  sessionStorage.removeItem('ttd-admin');
+  currentAdminRole = '';
+  stopRealtimeSync();
+  checkAdminSession();
+}
+window.doLogout = doLogout;
+
+// ══════════════════════════════════════════
+//  ADMIN TABLE
+// ══════════════════════════════════════════
+function renderAdmTable() {
+  updateStats();
+  const search = (document.getElementById('adm-search')?.value || '').toLowerCase();
+  let data = docs.filter(d =>
+    (d.name||'').toLowerCase().includes(search) ||
+    (d.perihal||'').toLowerCase().includes(search) ||
+    (d.id||'').toLowerCase().includes(search)
+  );
+
+  const tbody = document.getElementById('adm-tbody');
+  if (!tbody) return;
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:32px;">Belum ada permohonan.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = data.map(d => `
+    <tr>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted);">${d.id}</td>
+      <td>
+        <div class="tbl-name">${d.name}</div>
+        <div class="tbl-sub">${d.prodi}</div>
+      </td>
+      <td style="font-size:.84rem;">${d.type}</td>
+      <td style="font-size:.84rem;max-width:180px;">${d.perihal}</td>
+      <td><span style="font-size:.78rem;padding:4px 10px;border-radius:100px;background:${d.signerTarget==='wakil'?'rgba(11,25,48,.08)':'rgba(200,151,58,.1)'};color:${d.signerTarget==='wakil'?'var(--navy)':'var(--gold-dk)'};font-weight:700;">${d.signerTarget==='wakil'?'⚖️ Wakil Ketua':'✍️ Ketua'} DPM</span></td>
+      <td>${statusPill(d.status)}</td>
+      <td style="font-size:.76rem;color:var(--muted);white-space:nowrap;">${fmtDate(d.tanggal)}</td>
+      <td style="white-space:nowrap;display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-navy" style="padding:6px 12px;font-size:.76rem;" onclick="viewDetail('${d.id}')">Detail</button>
+        ${d.status==='pending' ? `<button class="btn btn-gold" style="padding:6px 12px;font-size:.76rem;" onclick="openSignModal('${d.id}')">✍️ TTD</button>` : ''}
+        ${d.status==='signed' ? `<button class="btn btn-green" style="padding:6px 12px;font-size:.76rem;" onclick="downloadSignedPDF('${d.id}')">⬇️</button>` : ''}
+        <button class="btn btn-outline" style="padding:6px 10px;font-size:.76rem;color:var(--red);" onclick="deleteDoc('${d.id}')">🗑️</button>
+      </td>
+    </tr>
+  `).join('');
+}
+window.renderAdmTable = renderAdmTable;
+
+function statusPill(s) {
+  const m = { pending:['pill-pending','⏳ Menunggu'], signed:['pill-signed','✅ Ditandatangani'], rejected:['pill-rejected','❌ Ditolak'] };
+  const [cls, lbl] = m[s] || ['pill-pending', s];
+  return `<span class="status-pill ${cls}">${lbl}</span>`;
+}
+
+function fmtDate(iso) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+// ══════════════════════════════════════════
+//  DETAIL MODAL
+// ══════════════════════════════════════════
+function viewDetail(id) {
+  const d = docs.find(x => x.id === id);
+  if (!d) return;
+  document.getElementById('dm-title').textContent = d.perihal;
+  document.getElementById('dm-body').innerHTML = `
+    <div style="display:grid;gap:12px;">
+      ${row('Kode Dokumen', `<span style="font-family:'JetBrains Mono',monospace;font-size:.9rem;">${d.id}</span>`)}
+      ${row('Nama Pemohon', d.name)}
+      ${row('Program Studi', d.prodi)}
+      ${row('Jenis Dokumen', d.type)}
+      ${d.nomor ? row('Nomor Surat', d.nomor) : ''}
+      ${row('Ditujukan ke', d.signerTarget === 'wakil' ? '⚖️ Wakil Ketua DPM' : '✍️ Ketua DPM')}
+      ${row('Status', statusPill(d.status))}
+      ${row('Tanggal Pengajuan', fmtDate(d.tanggal))}
+      ${d.signedAt ? row('Tanggal TTD', fmtDate(d.signedAt)) : ''}
+      ${d.signerName ? row('Penandatangan', d.signerName) : ''}
+      ${d.adminNote ? row('Catatan Admin', d.adminNote) : ''}
+      ${d.notes ? row('Keterangan', d.notes) : ''}
+      ${d.contact ? row('Kontak', d.contact) : ''}
+      ${row('Hash SHA-256', `<span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;word-break:break-all;">${d.fullHash||'—'}</span>`)}
+    </div>
+    ${d.status==='signed' ? `<div style="margin-top:20px;"><button class="btn btn-green" style="width:100%;" onclick="downloadSignedPDF('${d.id}')">⬇️ Download Dokumen Bertandatangan</button></div>` : ''}
+  `;
+  document.getElementById('detail-modal').classList.add('show');
+}
+window.viewDetail = viewDetail;
+
+function row(label, val) {
+  return `<div style="display:flex;gap:12px;padding:10px 14px;background:var(--cream2);border-radius:8px;font-size:.85rem;">
+    <div style="font-weight:700;color:var(--muted);min-width:150px;">${label}</div>
+    <div>${val}</div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════
+//  PDF RENDER (Modal Sign)
+// ══════════════════════════════════════════
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+async function openSignModal(id) {
+  const d = docs.find(x => x.id === id);
+  if (!d) return;
+  currentDocId = id;
+  document.getElementById('modal-doc-title').textContent = `[${d.id}] ${d.perihal} — ${d.name}`;
+  document.getElementById('signer-date').value = new Date().toISOString().split('T')[0];
+
+  try {
+    const pdfData  = atob(d.pdfData);
+    const pdfBytes = new Uint8Array(pdfData.length);
+    for (let i = 0; i < pdfData.length; i++) pdfBytes[i] = pdfData.charCodeAt(i);
+    pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes }).promise;
+    totalPages  = pdfDoc.numPages;
+    currentPage = totalPages;
+    await renderPDFPage(currentPage);
+  } catch(e) {
+    console.warn('PDF render error:', e);
+    document.getElementById('pdf-canvas-container').innerHTML = '<div style="color:#aaa;text-align:center;padding:40px;">Pratinjau PDF tidak tersedia.</div>';
+  }
+
+  initSigCanvas();
+  const defSig = localStorage.getItem('ttd-default-sig');
+  if (defSig) loadDefaultSigToCanvas(defSig);
+
+  const signerName = d.signerTarget === 'wakil' ? 'Wakil Ketua DPM STIKES WGH Malang' : 'Ketua DPM STIKES WGH Malang';
+  document.getElementById('sig-text-name').value = signerName;
+  document.getElementById('signer-name').value   = signerName;
+  document.getElementById('sign-modal').classList.add('show');
+}
+window.openSignModal = openSignModal;
+
+async function renderPDFPage(pageNum) {
+  if (!pdfDoc) return;
+  const page      = await pdfDoc.getPage(pageNum);
+  const canvas    = document.getElementById('pdf-canvas');
+  const container = document.getElementById('pdf-canvas-container');
+  const scale     = container.offsetWidth / page.getViewport({ scale: 1 }).width;
+  const vp        = page.getViewport({ scale: scale * 1.5 });
+  canvas.width    = vp.width;
+  canvas.height   = vp.height;
+  await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+  document.getElementById('page-info').textContent = `Hal ${pageNum} / ${totalPages}`;
+  document.getElementById('btn-prev').disabled = pageNum <= 1;
+  document.getElementById('btn-next').disabled = pageNum >= totalPages;
+
+  const overlay = document.getElementById('sig-overlay');
+  overlay.style.display = 'block';
+  overlay.style.width   = '240px';
+  overlay.style.height  = '100px';
+  overlay.style.left    = (canvas.offsetWidth - 260) + 'px';
+  overlay.style.bottom  = '40px';
+  overlay.style.top     = 'auto';
+  makeDraggable(overlay, canvas);
+  updateSigPreview();
+}
+window.renderPDFPage = renderPDFPage;
+
+function changePage(dir) {
+  const np = currentPage + dir;
+  if (np < 1 || np > totalPages) return;
+  currentPage = np;
+  renderPDFPage(currentPage);
+}
+window.changePage = changePage;
+
+function makeDraggable(el, container) {
+  let ox = 0, oy = 0, startX = 0, startY = 0;
+  el.onmousedown = e => {
+    e.preventDefault();
+    startX = e.clientX; startY = e.clientY;
+    ox = el.offsetLeft; oy = el.offsetTop;
+    document.onmousemove = mv => {
+      el.style.left   = (ox + mv.clientX - startX) + 'px';
+      el.style.top    = (oy + mv.clientY - startY) + 'px';
+      el.style.bottom = 'auto';
+    };
+    document.onmouseup = () => { document.onmousemove = null; document.onmouseup = null; };
+  };
+}
+
+function updateSigPreview() {
+  const name = document.getElementById('signer-name')?.value || '';
+  const date = document.getElementById('signer-date')?.value || '';
+  document.getElementById('sig-preview-inner').innerHTML = `
+    <div style="font-size:9px;color:rgba(13,25,48,.6);font-family:'Plus Jakarta Sans',sans-serif;">
+      <div style="font-weight:700;margin-bottom:2px;">${name}</div>
+      <div>Tgl: ${date}</div>
+    </div>`;
+}
+
+document.addEventListener('input', e => {
+  if (['signer-name','signer-date'].includes(e.target?.id)) updateSigPreview();
+});
+
+// ══════════════════════════════════════════
+//  SIGNATURE CANVAS
+// ══════════════════════════════════════════
+function initSigCanvas() {
+  const c   = document.getElementById('sig-canvas');
+  c.width   = c.offsetWidth || 420;
+  c.height  = 180;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  sigHistory = [];
+  isDrawing  = false;
+  ctx.strokeStyle = '#0B1930';
+  ctx.lineWidth   = 3;
+  ctx.lineCap     = 'round';
+  ctx.lineJoin    = 'round';
+
+  function gp(e) {
+    const r = c.getBoundingClientRect();
+    const s = e.touches ? e.touches[0] : e;
+    return { x: (s.clientX - r.left) * (c.width / r.width), y: (s.clientY - r.top) * (c.height / r.height) };
+  }
+  c.onmousedown  = e => { isDrawing=true; const p=gp(e); lastX=p.x; lastY=p.y; sigHistory.push(ctx.getImageData(0,0,c.width,c.height)); };
+  c.onmousemove  = e => { if(!isDrawing)return; const p=gp(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; };
+  c.onmouseup    = () => isDrawing = false;
+  c.onmouseleave = () => isDrawing = false;
+  c.ontouchstart = e => { isDrawing=true; const p=gp(e); lastX=p.x; lastY=p.y; sigHistory.push(ctx.getImageData(0,0,c.width,c.height)); e.preventDefault(); };
+  c.ontouchmove  = e => { if(!isDrawing)return; const p=gp(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; e.preventDefault(); };
+  c.ontouchend   = () => isDrawing = false;
+}
+
+function updateSigColor() { document.getElementById('sig-canvas').getContext('2d').strokeStyle = document.getElementById('sig-color').value; }
+window.updateSigColor = updateSigColor;
+function updateSigWidth() { document.getElementById('sig-canvas').getContext('2d').lineWidth = parseInt(document.getElementById('sig-width').value); }
+window.updateSigWidth = updateSigWidth;
+function clearSig() { const c=document.getElementById('sig-canvas'); c.getContext('2d').clearRect(0,0,c.width,c.height); sigHistory=[]; }
+window.clearSig = clearSig;
+function undoSig() { const c=document.getElementById('sig-canvas'); if(sigHistory.length) { c.getContext('2d').putImageData(sigHistory.pop(),0,0); } }
+window.undoSig = undoSig;
+
+function setSigMode(mode, btn) {
+  sigMode = mode;
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['draw','text','upload'].forEach(m => {
+    const el = document.getElementById('mode-' + m);
+    if (el) el.classList.toggle('hidden', m !== mode);
+  });
+}
+window.setSigMode = setSigMode;
+
+function updateTextSig() {
+  const name  = document.getElementById('sig-text-name').value || 'Nama';
+  const role  = document.getElementById('sig-text-role').value || 'Jabatan';
+  const font  = document.getElementById('sig-font').value;
+  const c     = document.getElementById('text-sig-canvas');
+  c.width     = c.offsetWidth || 420;
+  const ctx   = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.font      = `bold 22px ${font}`;
+  ctx.fillStyle = '#0B1930';
+  ctx.textAlign = 'center';
+  ctx.fillText(name, c.width/2, 50);
+  ctx.font      = `14px ${font}`;
+  ctx.fillStyle = '#555';
+  ctx.fillText(role, c.width/2, 75);
+  ctx.beginPath();
+  ctx.moveTo(c.width*0.15, 90);
+  ctx.lineTo(c.width*0.85, 90);
+  ctx.strokeStyle = '#0B1930';
+  ctx.lineWidth   = 1;
+  ctx.stroke();
+}
+window.updateTextSig = updateTextSig;
+
+function handleSigUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const c   = document.getElementById('upload-sig-canvas');
+    c.style.display = 'block';
+    const img = new Image();
+    img.onload = () => {
+      c.width  = c.offsetWidth || 420;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0,0,c.width,c.height);
+      const ratio = Math.min(c.width/img.width, c.height/img.height);
+      ctx.drawImage(img, 0, 0, img.width*ratio, img.height*ratio);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+window.handleSigUpload = handleSigUpload;
+
+function getActiveSigDataURL() {
+  if (sigMode === 'draw')   return document.getElementById('sig-canvas').toDataURL('image/png');
+  if (sigMode === 'text')   return document.getElementById('text-sig-canvas').toDataURL('image/png');
+  if (sigMode === 'upload') return document.getElementById('upload-sig-canvas').toDataURL('image/png');
+  return null;
+}
+
+// ══════════════════════════════════════════
+//  SIGN PLACEMENT (OVERLAY)
+// ══════════════════════════════════════════
+function getOverlayRelPos(canvas) {
+  const cRect = canvas.getBoundingClientRect();
+  const oRect = document.getElementById('sig-overlay').getBoundingClientRect();
+  return {
+    xRatio: (oRect.left - cRect.left) / cRect.width,
+    yRatio: (oRect.top  - cRect.top)  / cRect.height,
+    wRatio: oRect.width  / cRect.width,
+    hRatio: oRect.height / cRect.height,
+  };
+}
+
+// ══════════════════════════════════════════
+//  APPLY SIGNATURE
+// ══════════════════════════════════════════
+async function applySignature() {
+  const d = docs.find(x => x.id === currentDocId);
+  if (!d) return;
+
+  const btn = document.getElementById('apply-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Memproses...';
+
+  try {
+    const signerName = document.getElementById('signer-name').value.trim() || (d.signerTarget === 'wakil' ? 'Wakil Ketua DPM STIKES WGH Malang' : 'Ketua DPM STIKES WGH Malang');
+    const sigDate    = document.getElementById('signer-date').value;
+    const adminNote  = document.getElementById('admin-note').value.trim();
+    const sigDataURL = getActiveSigDataURL();
+    const qrPayload  = `DPM-VERIFY:${d.id}|HASH:${d.hash}|SIGNER:${signerName}|DATE:${sigDate}`;
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation:'portrait', unit:'pt', format:'a4' });
+    const pgW = pdf.internal.pageSize.getWidth();
+    const pgH = pdf.internal.pageSize.getHeight();
+
+    // Render original PDF pages
+    if (pdfDoc) {
+      for (let pg = 1; pg <= totalPages; pg++) {
+        if (pg > 1) pdf.addPage();
+        const page  = await pdfDoc.getPage(pg);
+        const vp    = page.getViewport({ scale: 2.0 });
+        const tc    = document.createElement('canvas');
+        tc.width    = vp.width; tc.height = vp.height;
+        await page.render({ canvasContext: tc.getContext('2d'), viewport: vp }).promise;
+        pdf.addImage(tc.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, pgW, pgH);
+      }
+    }
+
+    // Overlay signature on last page
+    const canvas = document.getElementById('pdf-canvas');
+    const pos    = getOverlayRelPos(canvas);
+    const sx     = pgW * pos.xRatio;
+    const sy     = pgH * pos.yRatio;
+    const sw     = pgW * pos.wRatio;
+    const sh     = pgH * pos.hRatio;
+
+    if (sigDataURL) {
+      pdf.setFillColor(255, 255, 255);
+      pdf.rect(sx, sy, sw, sh, 'F');
+      pdf.addImage(sigDataURL, 'PNG', sx, sy + 5, sw, sh * 0.6);
+    }
+
+    // Signature box
+    pdf.setDrawColor(200, 151, 58);
+    pdf.setLineWidth(0.5);
+    pdf.rect(sx, sy, sw, sh);
+    pdf.setFillColor(250, 246, 240);
+    pdf.rect(sx, sy + sh - 22, sw, 22, 'F');
+
+    const iy = pgH - 120;
+    pdf.setFontSize(8); pdf.setFont('helvetica','bold'); pdf.setTextColor(11,25,48);
+    pdf.text(signerName, pgW - 52.5, iy + 45, { align:'center' });
+    pdf.setFont('helvetica','normal'); pdf.setTextColor(100,100,100);
+    pdf.text(sigDate, pgW - 52.5, iy + 50, { align:'center' });
+
+    // Footer
+    iy2 = pgH - 35;
+    pdf.setFillColor(245, 242, 236);
+    pdf.rect(0, iy2, pgW, 35, 'F');
+    pdf.setDrawColor(200,151,58); pdf.line(0, iy2, pgW, iy2);
+    pdf.setFontSize(7); pdf.setFont('helvetica','bold'); pdf.setTextColor(11,25,48);
+    pdf.text('VERIFIKASI KEASLIAN DOKUMEN', 15, iy2 + 8);
+    pdf.setFont('helvetica','normal'); pdf.setTextColor(80,80,80);
+    pdf.text(`Kode: ${d.id}`, 15, iy2 + 14);
+    pdf.text(`Hash: ${d.fullHash}`, 15, iy2 + 20);
+    pdf.text(`Verifikasi: portal-dpm-wgh.id/verify`, 15, iy2 + 26);
+    if (adminNote) { pdf.setFont('helvetica','italic'); pdf.text('Catatan: ' + adminNote, 15, iy2 + 31); }
+
+    const signedPdfB64 = pdf.output('datauristring');
+
+    // Generate QR
+    const qrDiv = document.createElement('div');
+    qrDiv.style.display = 'none';
+    document.body.appendChild(qrDiv);
+    let qrImg = '';
+    try {
+      await new Promise(res => {
+        const qr = new QRCode(qrDiv, { text: qrPayload, width:128, height:128, correctLevel: QRCode.CorrectLevel.H });
+        setTimeout(() => { const img = qrDiv.querySelector('img'); if(img) qrImg = img.src; res(); }, 500);
+      });
+    } catch(e) {}
+    document.body.removeChild(qrDiv);
+
+    // Update document in Firebase
+    const updates = {
+      status: 'signed', signerName, sigDate, adminNote,
+      signedAt: new Date().toISOString(),
+      signedPdfData: signedPdfB64,
+      qrData: qrImg
+    };
+
+    if (d._fbKey) {
+      await updateDoc(d._fbKey, updates);
+    }
+    // Also update local
+    Object.assign(d, updates);
+
+    closeSignModal();
+    showToast('✅ Dokumen berhasil ditandatangani & tersinkron ke semua perangkat!');
+  } catch(e) {
+    console.error(e);
+    showToast('⚠️ Gagal memproses. Coba lagi.');
+  }
+  btn.disabled = false;
+  btn.innerHTML = '✅ Tanda Tangani & Simpan';
+}
+window.applySignature = applySignature;
+
+async function rejectDoc() {
+  if (!currentDocId) return;
+  if (!confirm('Yakin ingin menolak dokumen ini?')) return;
+  const d = docs.find(x => x.id === currentDocId);
+  if (!d) return;
+  if (d._fbKey) await updateDoc(d._fbKey, { status: 'rejected' });
+  d.status = 'rejected';
+  closeSignModal();
+  showToast('❌ Dokumen ditolak.');
+}
+window.rejectDoc = rejectDoc;
+
+function closeSignModal() {
+  document.getElementById('sign-modal').classList.remove('show');
+  pdfDoc = null; currentDocId = null;
+}
+window.closeSignModal = closeSignModal;
+
+// ══════════════════════════════════════════
+//  DEFAULT SIGNATURE SETUP
+// ══════════════════════════════════════════
+function openSigSetup() {
+  document.getElementById('sig-setup-modal').classList.add('show');
+  const c    = document.getElementById('setup-sig-canvas');
+  c.width    = c.offsetWidth || 420;
+  c.height   = 160;
+  const ctx  = c.getContext('2d');
+  const defS = localStorage.getItem('ttd-default-sig');
+  if (defS) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = defS; }
+  let isD=false, lx=0, ly=0;
+  function gp(e){ const r=c.getBoundingClientRect(); const s=e.touches?e.touches[0]:e; return {x:(s.clientX-r.left)*(c.width/r.width),y:(s.clientY-r.top)*(c.height/r.height)}; }
+  ctx.strokeStyle='#0B1930'; ctx.lineWidth=3; ctx.lineCap='round'; ctx.lineJoin='round';
+  c.onmousedown  = e => { isD=true; const p=gp(e); lx=p.x; ly=p.y; };
+  c.onmousemove  = e => { if(!isD)return; const p=gp(e); ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(p.x,p.y); ctx.stroke(); lx=p.x; ly=p.y; };
+  c.onmouseup    = () => isD=false;
+  c.onmouseleave = () => isD=false;
+  c.ontouchstart = e => { isD=true; const p=gp(e); lx=p.x; ly=p.y; e.preventDefault(); };
+  c.ontouchmove  = e => { if(!isD)return; const p=gp(e); ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(p.x,p.y); ctx.stroke(); lx=p.x; ly=p.y; e.preventDefault(); };
+  c.ontouchend   = () => isD=false;
+}
+window.openSigSetup = openSigSetup;
+
+function clearSetupSig() { const c=document.getElementById('setup-sig-canvas'); c.getContext('2d').clearRect(0,0,c.width,c.height); }
+window.clearSetupSig = clearSetupSig;
+
+function saveDefaultSig() {
+  const c = document.getElementById('setup-sig-canvas');
+  localStorage.setItem('ttd-default-sig', c.toDataURL('image/png'));
+  document.getElementById('sig-setup-modal').classList.remove('show');
+  showToast('✅ Tanda tangan default tersimpan!');
+}
+window.saveDefaultSig = saveDefaultSig;
+
+function loadDefaultSigToCanvas(src) {
+  const c   = document.getElementById('sig-canvas');
+  const ctx = c.getContext('2d');
+  const img = new Image();
+  img.onload = () => ctx.drawImage(img, 0, 0, Math.min(img.width, c.width), Math.min(img.height, c.height));
+  img.src = src;
+}
+
+// ══════════════════════════════════════════
+//  DOWNLOAD SIGNED PDF
+// ══════════════════════════════════════════
+function downloadSignedPDF(id) {
+  const d = docs.find(x => x.id === id);
+  if (!d || !d.signedPdfData) { showToast('⚠️ Dokumen belum ditandatangani.'); return; }
+  const a = document.createElement('a');
+  a.href = d.signedPdfData;
+  a.download = `TTD_${d.id}_${d.perihal.replace(/\s+/g,'-')}.pdf`;
+  a.click();
+}
+window.downloadSignedPDF = downloadSignedPDF;
+
+// ══════════════════════════════════════════
+//  DELETE
+// ══════════════════════════════════════════
+async function deleteDoc(id) {
+  if (!confirm('Hapus dokumen ini secara permanen?')) return;
+  const d = docs.find(x => x.id === id);
+  if (!d) return;
+  if (d._fbKey) await deleteDocFromDB(d._fbKey);
+  docs = docs.filter(x => x.id !== id);
+  renderAdmTable();
+  showToast('🗑️ Dokumen dihapus.');
+}
+window.deleteDoc = deleteDoc;
+
+// ══════════════════════════════════════════
+//  VERIFY
+// ══════════════════════════════════════════
+async function verifyDoc() {
+  const code = document.getElementById('verify-input').value.trim().toUpperCase();
+  const res  = document.getElementById('verify-result');
+  res.style.display = 'block';
+
+  if (!code) { res.innerHTML = '<div class="card"><p style="color:var(--muted);">Masukkan kode verifikasi.</p></div>'; return; }
+
+  res.innerHTML = '<div class="card" style="text-align:center;padding:32px;"><div class="spin" style="width:32px;height:32px;border-width:3px;margin:0 auto;"></div><p style="margin-top:12px;color:var(--muted);">Memeriksa ke server...</p></div>';
+
+  // Try Firebase first
+  let d = docs.find(x => x.id === code);
+  if (!d) {
+    try {
+      const snap = await get(ref(db, 'docs'));
+      const data = snap.val();
+      if (data) {
+        const entry = Object.values(data).find(x => x.id === code);
+        if (entry) d = entry;
+      }
+    } catch(e) { console.warn('Firebase verify error', e); }
+  }
+
+  if (!d) {
+    res.innerHTML = `<div class="card" style="border-color:var(--red);text-align:center;padding:32px;">
+      <div style="font-size:3rem;margin-bottom:12px;">❌</div>
+      <h4 style="color:var(--red);font-family:'Playfair Display',serif;">Dokumen Tidak Ditemukan</h4>
+      <p style="color:var(--muted);margin-top:8px;">Kode <strong>${code}</strong> tidak ditemukan dalam sistem.</p>
+    </div>`;
+    return;
+  }
+
+  if (d.status !== 'signed') {
+    res.innerHTML = `<div class="card" style="border-color:#B8860B;text-align:center;padding:32px;">
+      <div style="font-size:3rem;margin-bottom:12px;">⏳</div>
+      <h4 style="color:#B8860B;font-family:'Playfair Display',serif;">Dokumen Belum Ditandatangani</h4>
+      <p style="color:var(--muted);margin-top:8px;">Status: <strong>${d.status === 'rejected' ? 'Ditolak' : 'Menunggu TTD'}</strong>.</p>
+    </div>`;
+    return;
+  }
+
+  await incrementVerify();
+
+  res.innerHTML = `<div class="card" style="border-color:var(--green);">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;">
+      <div style="font-size:3rem;">✅</div>
+      <div>
+        <h4 style="font-family:'Playfair Display',serif;color:var(--green);font-size:1.2rem;">Dokumen Terverifikasi Asli</h4>
+        <p style="color:var(--muted);font-size:.84rem;margin-top:4px;">Tanda tangan elektronik pada dokumen ini valid dan sah.</p>
+      </div>
+    </div>
+    <div style="display:grid;gap:8px;margin-bottom:20px;">
+      ${row('Kode Dokumen', `<strong style="font-family:'JetBrains Mono',monospace;">${d.id}</strong>`)}
+      ${row('Perihal', d.perihal)}
+      ${row('Jenis', d.type)}
+      ${row('Pemohon', d.name + ' — ' + d.prodi)}
+      ${row('Penandatangan', d.signerName)}
+      ${row('Tanggal TTD', fmtDate(d.signedAt))}
+      ${row('Hash SHA-256', `<span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;word-break:break-all;">${d.fullHash}</span>`)}
+    </div>
+    ${d.qrData ? `<div style="text-align:center;margin-bottom:16px;"><img src="${d.qrData}" style="width:120px;height:120px;border:4px solid var(--green);border-radius:10px;"><div style="font-size:.74rem;color:var(--muted);margin-top:6px;">QR Code Verifikasi</div></div>` : ''}
+    <button class="btn btn-green" style="width:100%;" onclick="downloadSignedPDF('${d.id}')">⬇️ Download Dokumen Asli Bertandatangan</button>
+  </div>`;
+}
+window.verifyDoc = verifyDoc;
+
+// ══════════════════════════════════════════
+//  EXPORT LOG
+// ══════════════════════════════════════════
+function downloadLog() {
+  const hdr  = ['Kode','Pemohon','Prodi','Jenis','Perihal','Penandatangan Target','Status','Penandatangan','Tgl Pengajuan','Tgl TTD','Hash'];
+  const rows = docs.map(d => [d.id, d.name, d.prodi, d.type, `"${d.perihal}"`, d.signerTarget==='wakil'?'Wakil Ketua':'Ketua', d.status, d.signerName||'—', fmtDate(d.tanggal), fmtDate(d.signedAt), d.fullHash]);
+  const csv  = [hdr.join(','), ...rows.map(r=>r.join(','))].join('\n');
+  const blob = new Blob([csv], { type:'text/csv' });
+  const url  = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download='Log-TTD-DPM-'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+window.downloadLog = downloadLog;
+
+// ══════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════
+let toastTimer;
+function showToast(msg, dur=3500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), dur);
+}
+window.showToast = showToast;
+
+// ══════════════════════════════════════════
+//  SIGNER HINT
+// ══════════════════════════════════════════
+function updateSignerHint() {
+  const val  = document.getElementById('req-signer-target').value;
+  const hint = document.getElementById('signer-hint');
+  if (!val) { hint.style.display='none'; return; }
+  hint.style.display = 'block';
+  hint.innerHTML = val === 'ketua'
+    ? '✍️ <strong>Ketua DPM</strong> — Dokumen akan diarahkan ke Ketua DPM untuk penandatanganan resmi.'
+    : '⚖️ <strong>Wakil Ketua DPM</strong> — Dokumen akan diarahkan ke Wakil Ketua DPM untuk penandatanganan.';
+}
+window.updateSignerHint = updateSignerHint;
+
+// ══════════════════════════════════════════
+//  CLOSE MODALS
+// ══════════════════════════════════════════
+['sign-modal','sig-setup-modal','detail-modal'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', function(e) {
+    if (e.target === this) {
+      if (id === 'sign-modal') closeSignModal();
+      else this.classList.remove('show');
+    }
+  });
+});
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+// Check if Firebase is configured with real values
+if (firebaseConfig.apiKey.includes('Demo') || firebaseConfig.databaseURL.includes('demo')) {
+  document.getElementById('firebase-setup-banner').style.display = 'block';
+  // Fallback to localStorage
+  try { docs = JSON.parse(localStorage.getItem('ttd-docs') || '[]'); } catch(e){ docs=[]; }
+  try { verifyCount = parseInt(localStorage.getItem('ttd-verify') || '0'); } catch(e){ verifyCount=0; }
+  setSyncStatus('offline');
+  updateStats();
+  renderAdmTable();
+} else {
+  startRealtimeSync();
+  loadVerifyCount();
+}
+updateStats();
+setStep(1);
+
+</script>
+</body>
+</html>
